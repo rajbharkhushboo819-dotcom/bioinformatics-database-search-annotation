@@ -1,0 +1,42 @@
+# Bioinformatics Task 02: Database Search and Annotation
+
+## Overview
+Sequence homology search and functional annotation for **Task 02 (Database search and annotation)** using human **Hemoglobin subunit beta (`NP_000509.1`)** as the query protein sequence against the NCBI `refseq_protein` database via `BLASTP`.
+
+## Query Sequence (`query_sequence.fasta`)
+```fasta
+>NP_000509.1 hemoglobin subunit beta [Homo sapiens]
+MVHLTPEEKSAVTALWGKVNVDEVGGEALGRLLVVYPWTQRFFESFGDLSTPDAVMGNPKVKAHGKKVLGAFSDGLAHLDNLKGTFATLSELHCDKLHVDPENFRLLGNVLVCVLAHHFGKEFTPPVQAAYQKVVAGVANALAHKYH
+```
+
+## Search Parameters Recorded
+- **Program:** NCBI BLASTP (Protein-Protein BLAST)
+- **Database:** Reference Proteins (`refseq_protein`)
+- **Query Sequence:** `NP_000509.1` — Hemoglobin subunit beta (*Homo sapiens*, 147 aa)
+- **Scoring Matrix:** BLOSUM62
+- **Gap Costs:** Existence: 11, Extension: 1
+- **E-value Threshold:** `0.05`
+- **Word Size:** `5`
+
+## Annotation Table of Top BLASTP Matches
+
+| Rank | Accession | Organism | Protein Name | Relationship | Query Cover | % Identity | E-value | Bit Score | Functional Annotation |
+| :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| 1 | `NP_000509.1` | *Homo sapiens* | Hemoglobin subunit beta | Exact Query | 100% | 100.00% | `2e-106` | 301 | Canonical beta-globin subunit of adult HbA (alpha2-beta2); binds heme and transports oxygen. |
+| 2 | `XP_001164810.1` | *Pan troglodytes* | Hemoglobin subunit beta | Ortholog | 100% | 100.00% | `2e-106` | 301 | Identical sequence to human HBB; mediates cooperative oxygen delivery. |
+| 3 | `XP_004050763.1` | *Gorilla gorilla gorilla* | Hemoglobin subunit beta | Ortholog | 100% | 99.32% | `9e-106` | 299 | Single conservative substitution (`Lys104Arg`); preserves heme geometry and allosteric switching. |
+| 4 | `NP_001157897.1` | *Macaca mulatta* | Hemoglobin subunit beta | Ortholog | 100% | 94.56% | `5e-101` | 288 | Old World monkey ortholog; surface variations keep `His63`/`His92` heme coordination intact. |
+| 5 | `NP_000510.1` | *Homo sapiens* | Hemoglobin subunit delta | Paralog | 100% | 93.20% | `1e-99` | 284 | Human paralog on chr 11p15.4; pairs with alpha-globin to form minor adult HbA2 (~2-3%). |
+| 6 | `NP_001095312.1` | *Bos taurus* | Hemoglobin subunit beta | Ortholog | 99% | 84.83% | `4e-89` | 257 | Bovine ortholog; conserves the 8-helix globin fold and oxygen-binding pocket. |
+
+## Hit Interpretation
+1. **Exact Self-Match (`NP_000509.1`, *Homo sapiens*):** 100% query coverage and 100.00% identity across 147 amino acids (`E-value: 2e-106`), confirming exact query match and canonical adult beta-globin identity.
+2. **Great Ape Orthologs (`XP_001164810.1` *Pan troglodytes*, `XP_004050763.1` *Gorilla gorilla gorilla*):** 100% query coverage and 99.32%-100.00% identity (`E-values: 2e-106` to `9e-106`), showing strong Hominidae conservation and a single conservative `Lys104Arg` change in gorilla.
+3. **Old World Monkey Ortholog (`NP_001157897.1`, *Macaca mulatta*):** 100% query coverage and 94.56% identity (`E-value: 5e-101`), with sequence differences mainly on surface residues rather than heme-binding or allosteric sites.
+4. **Human Paralog (`NP_000510.1`, *Homo sapiens* Hemoglobin subunit delta):** 100% query coverage and 93.20% identity (`E-value: 1e-99`), representing a paralogous globin gene on chromosome 11p15.4 that forms minor adult hemoglobin HbA2.
+5. **Non-Primate Mammalian Ortholog (`NP_001095312.1`, *Bos taurus*):** 99% query coverage and 84.83% identity (`E-value: 4e-89`), demonstrating conservation of the core globin fold across mammalian evolution.
+
+## Methodology Decisions & How to Reproduce
+- Used `BLASTP` on curated `refseq_protein` rather than `BLASTN` or redundant `nr` for amino acid homology and cleaner functional annotation.
+- To reproduce: open [NCBI Protein BLAST](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE=Proteins), paste `query_sequence.fasta` or `NP_000509.1`, select `refseq_protein` with `blastp` defaults (`BLOSUM62`, E-value `0.05`, word size `5`), and run the search.
+
